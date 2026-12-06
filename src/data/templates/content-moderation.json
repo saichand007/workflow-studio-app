@@ -1,0 +1,135 @@
+{
+  "id": "tpl_content_moderation",
+  "name": "Community Moderation",
+  "description": "Screen new community posts, auto-approve safe ones and queue the rest for a moderator.",
+  "category": "Marketing",
+  "tags": [
+    "moderation",
+    "routing"
+  ],
+  "authorId": "u_ava",
+  "visibility": "public",
+  "createdAt": "2026-11-27T12:00:00Z",
+  "updatedAt": "2026-11-27T12:00:00Z",
+  "uses": 96,
+  "nodes": [
+    {
+      "id": "post",
+      "type": "trigger",
+      "icon": "webhook",
+      "title": "New Post",
+      "description": "Forum posts and comments.",
+      "subtitle": "POST /hooks/forum",
+      "position": {
+        "x": 0,
+        "y": 150
+      }
+    },
+    {
+      "id": "score",
+      "type": "ai",
+      "icon": "sparkles",
+      "title": "Safety Check",
+      "description": "Spam, abuse and PII signals.",
+      "subtitle": "claude-haiku-4-5",
+      "position": {
+        "x": 300,
+        "y": 150
+      }
+    },
+    {
+      "id": "route",
+      "type": "router",
+      "icon": "split",
+      "title": "Decide",
+      "description": "Approve, review or remove.",
+      "branches": [
+        {
+          "id": "cold",
+          "label": "Approve",
+          "rule": "risk < 0.2"
+        },
+        {
+          "id": "warm",
+          "label": "Review",
+          "rule": "0.2 – 0.7"
+        },
+        {
+          "id": "hot",
+          "label": "Remove",
+          "rule": "risk > 0.7"
+        }
+      ],
+      "position": {
+        "x": 600,
+        "y": 150
+      }
+    },
+    {
+      "id": "approve",
+      "type": "tool",
+      "icon": "globe",
+      "title": "Publish",
+      "description": "Mark the post as visible.",
+      "subtitle": "HTTP PATCH",
+      "position": {
+        "x": 900,
+        "y": 0
+      }
+    },
+    {
+      "id": "queue",
+      "type": "tool",
+      "icon": "database",
+      "title": "Moderator Queue",
+      "description": "Add to the review queue.",
+      "subtitle": "SQL · moderation",
+      "position": {
+        "x": 900,
+        "y": 150
+      }
+    },
+    {
+      "id": "remove",
+      "type": "tool",
+      "icon": "archive",
+      "title": "Hide & Notify",
+      "description": "Hide the post and email the author.",
+      "subtitle": "HTTP + SMTP",
+      "position": {
+        "x": 900,
+        "y": 300
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-post-out-score",
+      "source": "post",
+      "target": "score"
+    },
+    {
+      "id": "e-score-out-route",
+      "source": "score",
+      "target": "route"
+    },
+    {
+      "id": "e-route-cold-approve",
+      "source": "route",
+      "target": "approve",
+      "sourceBranch": "cold"
+    },
+    {
+      "id": "e-route-warm-queue",
+      "source": "route",
+      "target": "queue",
+      "sourceBranch": "warm"
+    },
+    {
+      "id": "e-route-hot-remove",
+      "source": "route",
+      "target": "remove",
+      "sourceBranch": "hot"
+    }
+  ]
+}

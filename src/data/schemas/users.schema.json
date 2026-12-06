@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "users.schema.json",
+  "title": "Users",
+  "type": "object",
+  "required": [
+    "currentUserId",
+    "users"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "currentUserId": {
+      "type": "string"
+    },
+    "users": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "team"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

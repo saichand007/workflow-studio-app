@@ -1,0 +1,189 @@
+{
+  "id": "wf_customer_onboarding",
+  "name": "Customer Onboarding",
+  "folder": "Customer Success",
+  "version": 3,
+  "description": "Generated from a process description, so the server has no canvas positions for it.",
+  "updatedAt": "2026-12-05T09:05:00Z",
+  "nodes": [
+    {
+      "id": "signup",
+      "type": "trigger",
+      "icon": "webhook",
+      "title": "New Signup",
+      "description": "A company signs up on the website.",
+      "subtitle": "POST /hooks/signup"
+    },
+    {
+      "id": "account",
+      "type": "tool",
+      "icon": "database",
+      "title": "Create Account",
+      "description": "Creates the organisation and admin user.",
+      "subtitle": "SQL · accounts"
+    },
+    {
+      "id": "kyc",
+      "type": "tool",
+      "icon": "shield",
+      "title": "Identity Check",
+      "description": "Verifies the company with the KYC provider.",
+      "subtitle": "HTTP POST · KYC"
+    },
+    {
+      "id": "workspace",
+      "type": "tool",
+      "icon": "server",
+      "title": "Provision Workspace",
+      "description": "Creates the tenant and default projects.",
+      "subtitle": "Platform API"
+    },
+    {
+      "id": "welcome",
+      "type": "ai",
+      "icon": "sparkles",
+      "title": "Write Welcome Email",
+      "description": "Personalised for the company’s industry.",
+      "subtitle": "claude-sonnet-4-5"
+    },
+    {
+      "id": "send",
+      "type": "tool",
+      "icon": "mail",
+      "title": "Send Welcome Email",
+      "description": "Sends from the success team.",
+      "subtitle": "SMTP"
+    },
+    {
+      "id": "risk",
+      "type": "router",
+      "icon": "split",
+      "title": "Risk Level",
+      "description": "Uses the identity check score.",
+      "branches": [
+        {
+          "id": "cold",
+          "label": "Low",
+          "rule": "score < 30"
+        },
+        {
+          "id": "warm",
+          "label": "Medium",
+          "rule": "30 – 70"
+        },
+        {
+          "id": "hot",
+          "label": "High",
+          "rule": "score > 70"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "approval",
+      "icon": "userCheck",
+      "title": "Compliance Review",
+      "description": "A compliance officer reviews medium-risk sign-ups.",
+      "subtitle": "Assignee · 4h SLA"
+    },
+    {
+      "id": "block",
+      "type": "tool",
+      "icon": "archive",
+      "title": "Block Account",
+      "description": "Suspends the account and alerts compliance.",
+      "subtitle": "Accounts API"
+    },
+    {
+      "id": "crm",
+      "type": "tool",
+      "icon": "databaseZap",
+      "title": "Update CRM",
+      "description": "Creates the customer and opportunity.",
+      "subtitle": "Upsert · Account"
+    },
+    {
+      "id": "summary",
+      "type": "output",
+      "icon": "eye",
+      "title": "Onboarding Summary",
+      "description": "Status of every onboarding step.",
+      "subtitle": "Auto › Markdown"
+    }
+  ],
+  "edges": [
+    {
+      "id": "o1",
+      "source": "signup",
+      "target": "account"
+    },
+    {
+      "id": "o2",
+      "source": "account",
+      "target": "kyc"
+    },
+    {
+      "id": "o3",
+      "source": "account",
+      "target": "workspace"
+    },
+    {
+      "id": "o4",
+      "source": "account",
+      "target": "welcome"
+    },
+    {
+      "id": "o5",
+      "source": "welcome",
+      "target": "send"
+    },
+    {
+      "id": "o6",
+      "source": "kyc",
+      "target": "risk"
+    },
+    {
+      "id": "o7",
+      "source": "risk",
+      "target": "crm",
+      "sourceBranch": "cold"
+    },
+    {
+      "id": "o8",
+      "source": "risk",
+      "target": "review",
+      "sourceBranch": "warm"
+    },
+    {
+      "id": "o9",
+      "source": "risk",
+      "target": "block",
+      "sourceBranch": "hot"
+    },
+    {
+      "id": "o10",
+      "source": "review",
+      "target": "crm"
+    },
+    {
+      "id": "o11",
+      "source": "workspace",
+      "target": "summary"
+    },
+    {
+      "id": "o12",
+      "source": "send",
+      "target": "summary"
+    },
+    {
+      "id": "o13",
+      "source": "crm",
+      "target": "summary"
+    },
+    {
+      "id": "o14",
+      "source": "block",
+      "target": "summary"
+    }
+  ]
+}

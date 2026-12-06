@@ -1,0 +1,122 @@
+{
+  "id": "tpl_invoice",
+  "name": "Invoice Extraction",
+  "description": "Read invoices that arrive by email, extract line items with an agent, and book them in the ledger.",
+  "category": "Finance",
+  "tags": [
+    "documents",
+    "agent",
+    "erp"
+  ],
+  "authorId": "u_lena",
+  "visibility": "public",
+  "createdAt": "2026-11-15T12:00:00Z",
+  "updatedAt": "2026-12-04T12:00:00Z",
+  "uses": 517,
+  "nodes": [
+    {
+      "id": "in",
+      "type": "trigger",
+      "icon": "mail",
+      "title": "Invoice Email",
+      "description": "New mail in invoices@ with a PDF.",
+      "subtitle": "IMAP",
+      "position": {
+        "x": 0,
+        "y": 150
+      }
+    },
+    {
+      "id": "agent",
+      "type": "ai",
+      "icon": "bot",
+      "title": "Extract Line Items",
+      "description": "Agent reads the PDF and returns structured lines.",
+      "subtitle": "Agent · 2 tools",
+      "position": {
+        "x": 300,
+        "y": 150
+      }
+    },
+    {
+      "id": "check",
+      "type": "tool",
+      "icon": "filter",
+      "title": "Amount < 10k",
+      "description": "Large invoices need a human.",
+      "subtitle": "Condition",
+      "position": {
+        "x": 600,
+        "y": 150
+      }
+    },
+    {
+      "id": "book",
+      "type": "tool",
+      "icon": "databaseZap",
+      "title": "Book in Ledger",
+      "description": "Create the payable in the ERP.",
+      "subtitle": "ERP API",
+      "position": {
+        "x": 900,
+        "y": 0
+      }
+    },
+    {
+      "id": "review",
+      "type": "tool",
+      "icon": "globe",
+      "title": "Request Approval",
+      "description": "Open an approval task.",
+      "subtitle": "HTTP POST",
+      "position": {
+        "x": 900,
+        "y": 300
+      }
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "icon": "eye",
+      "title": "Summary",
+      "description": "Booked vs. waiting for approval.",
+      "subtitle": "Auto › Table",
+      "position": {
+        "x": 1200,
+        "y": 150
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-in-out-agent",
+      "source": "in",
+      "target": "agent"
+    },
+    {
+      "id": "e-agent-out-check",
+      "source": "agent",
+      "target": "check"
+    },
+    {
+      "id": "e-check-out-book",
+      "source": "check",
+      "target": "book"
+    },
+    {
+      "id": "e-check-out-review",
+      "source": "check",
+      "target": "review"
+    },
+    {
+      "id": "e-book-out-out",
+      "source": "book",
+      "target": "out"
+    },
+    {
+      "id": "e-review-out-out",
+      "source": "review",
+      "target": "out"
+    }
+  ]
+}

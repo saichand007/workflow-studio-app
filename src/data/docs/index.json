@@ -1,0 +1,44 @@
+[
+  {
+    "id": "doc_getting_started",
+    "title": "Getting started with Workflow Studio",
+    "author": "Priya Nair",
+    "updatedAt": "2026-12-04T12:00:00Z",
+    "tags": [
+      "guide",
+      "onboarding"
+    ],
+    "file": "getting-started.md"
+  },
+  {
+    "id": "doc_node_reference",
+    "title": "Node reference",
+    "author": "Kenji Watanabe",
+    "updatedAt": "2026-11-30T12:00:00Z",
+    "tags": [
+      "reference"
+    ],
+    "file": "node-reference.md"
+  },
+  {
+    "id": "doc_release_notes",
+    "title": "Release notes 2.4",
+    "author": "Ava Thompson",
+    "updatedAt": "2026-12-05T12:00:00Z",
+    "tags": [
+      "release"
+    ],
+    "file": "release-notes.md"
+  },
+  {
+    "id": "doc_runbook",
+    "title": "Runbook: failed executions",
+    "author": "Marco Rossi",
+    "updatedAt": "2026-11-25T12:00:00Z",
+    "tags": [
+      "runbook",
+      "on-call"
+    ],
+    "file": "runbook.md"
+  }
+]

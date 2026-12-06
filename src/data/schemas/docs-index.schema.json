@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "docs-index.schema.json",
+  "title": "Markdown documents (content lives in the .md file named by `file`)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "author",
+      "updatedAt",
+      "tags",
+      "file"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "author": {
+        "type": "string"
+      },
+      "updatedAt": {
+        "$ref": "common.schema.json#/$defs/isoDate"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "file": {
+        "type": "string",
+        "pattern": "\\.md$"
+      }
+    }
+  }
+}

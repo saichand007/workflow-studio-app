@@ -1,0 +1,274 @@
+{
+  "id": "tpl_lead_qualifier",
+  "name": "Inbound Lead Qualifier",
+  "description": "Enrich new demo requests, score them with an LLM and route hot, warm and cold leads to the right follow-up.",
+  "category": "Sales",
+  "tags": [
+    "crm",
+    "llm",
+    "routing"
+  ],
+  "authorId": "u_priya",
+  "visibility": "public",
+  "createdAt": "2026-10-05T12:00:00Z",
+  "updatedAt": "2026-12-03T12:00:00Z",
+  "uses": 1284,
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "trigger",
+      "icon": "webhook",
+      "title": "New Demo Request",
+      "description": "A prospect submits the demo form on the website.",
+      "subtitle": "POST /hooks/demo-request",
+      "config": {
+        "Type": "Webhook",
+        "Method": "POST",
+        "Path": "/hooks/demo-request",
+        "Authentication": "HMAC signature"
+      },
+      "position": {
+        "x": 0,
+        "y": 220
+      }
+    },
+    {
+      "id": "enrich",
+      "type": "tool",
+      "icon": "globe",
+      "title": "Enrich Company",
+      "description": "Pulls firmographics for the email domain.",
+      "subtitle": "HTTP GET · timeout 1.2s",
+      "config": {
+        "Type": "HTTP Request",
+        "Method": "GET",
+        "URL": "https://api.enrich.example/v2/company?domain={{trigger.domain}}",
+        "Timeout": "1200 ms",
+        "Max attempts": 3
+      },
+      "position": {
+        "x": 300,
+        "y": 110
+      }
+    },
+    {
+      "id": "crm",
+      "type": "tool",
+      "icon": "database",
+      "title": "CRM Lookup",
+      "description": "Checks for existing contacts, deals and touchpoints.",
+      "subtitle": "Query · Contact, Deal",
+      "config": {
+        "Type": "CRM Query",
+        "Objects": "Contact, Deal",
+        "Match": "email OR company domain",
+        "Fields": "owner, open_deals, touchpoints"
+      },
+      "position": {
+        "x": 300,
+        "y": 330
+      }
+    },
+    {
+      "id": "score",
+      "type": "ai",
+      "icon": "sparkles",
+      "title": "Score Lead",
+      "description": "Scores fit and buying intent from 0 to 100.",
+      "subtitle": "claude-sonnet-4-5",
+      "config": {
+        "Model": "claude-sonnet-4-5",
+        "Temperature": 0.2,
+        "Max tokens": 800,
+        "System prompt": "You are a B2B lead-qualification analyst. Score the lead 0–100 for fit (firmographics vs. ICP) and intent (source, message, timeline). Return a score, a one-line verdict, and the main risk."
+      },
+      "position": {
+        "x": 600,
+        "y": 220
+      }
+    },
+    {
+      "id": "router",
+      "type": "router",
+      "icon": "split",
+      "title": "Route by Score",
+      "description": "Sends the lead down the matching path.",
+      "config": {
+        "Type": "Switch",
+        "Field": "{{score.value}}",
+        "Evaluate as": "First match wins"
+      },
+      "branches": [
+        {
+          "id": "hot",
+          "label": "Hot",
+          "rule": "score ≥ 75"
+        },
+        {
+          "id": "warm",
+          "label": "Warm",
+          "rule": "40 – 74"
+        },
+        {
+          "id": "cold",
+          "label": "Cold",
+          "rule": "< 40"
+        }
+      ],
+      "position": {
+        "x": 900,
+        "y": 178
+      }
+    },
+    {
+      "id": "email",
+      "type": "ai",
+      "icon": "pen",
+      "title": "Draft Personal Email",
+      "description": "Writes a tailored first reply for the account owner.",
+      "subtitle": "claude-sonnet-4-5",
+      "config": {
+        "Model": "claude-sonnet-4-5",
+        "Temperature": 0.7,
+        "Max tokens": 1200,
+        "System prompt": "Draft a short, specific first-touch email from the account owner. Reference the prospect’s stated problem and timeline. Offer two concrete meeting slots. No buzzwords."
+      },
+      "position": {
+        "x": 1240,
+        "y": 40
+      }
+    },
+    {
+      "id": "nurture",
+      "type": "tool",
+      "icon": "mail",
+      "title": "Add to Nurture",
+      "description": "Enrols the contact in the mid-market sequence.",
+      "subtitle": "Sequence · 6 emails",
+      "config": {
+        "Type": "Email sequence",
+        "Sequence": "Mid-market nurture (6 emails)",
+        "First send": "+2 days"
+      },
+      "position": {
+        "x": 1240,
+        "y": 250
+      }
+    },
+    {
+      "id": "archive",
+      "type": "tool",
+      "icon": "archive",
+      "title": "Archive Lead",
+      "description": "Logs the lead to the low-fit list for reporting.",
+      "subtitle": "List · Low-fit leads",
+      "config": {
+        "Type": "Archive",
+        "List": "Low-fit leads",
+        "Notify owner": false
+      },
+      "position": {
+        "x": 1240,
+        "y": 420
+      }
+    },
+    {
+      "id": "updateCrm",
+      "type": "tool",
+      "icon": "databaseZap",
+      "title": "Update CRM",
+      "description": "Upserts the contact and opens a deal if needed.",
+      "subtitle": "Upsert · Contact + Deal",
+      "config": {
+        "Type": "CRM Upsert",
+        "Objects": "Contact, Deal",
+        "Pipeline": "New Business"
+      },
+      "position": {
+        "x": 1580,
+        "y": 250
+      }
+    },
+    {
+      "id": "summary",
+      "type": "output",
+      "icon": "eye",
+      "title": "Run Summary",
+      "description": "Renders the outcome for the sales channel.",
+      "subtitle": "Auto › Markdown",
+      "config": {
+        "Type": "Visualize",
+        "Format": "Auto-detect → Markdown"
+      },
+      "position": {
+        "x": 1900,
+        "y": 170
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-trigger-enrich",
+      "source": "trigger",
+      "target": "enrich"
+    },
+    {
+      "id": "e-trigger-crm",
+      "source": "trigger",
+      "target": "crm"
+    },
+    {
+      "id": "e-enrich-score",
+      "source": "enrich",
+      "target": "score"
+    },
+    {
+      "id": "e-crm-score",
+      "source": "crm",
+      "target": "score"
+    },
+    {
+      "id": "e-score-router",
+      "source": "score",
+      "target": "router"
+    },
+    {
+      "id": "e-router-email",
+      "source": "router",
+      "target": "email",
+      "sourceBranch": "hot"
+    },
+    {
+      "id": "e-router-nurture",
+      "source": "router",
+      "target": "nurture",
+      "sourceBranch": "warm"
+    },
+    {
+      "id": "e-router-archive",
+      "source": "router",
+      "target": "archive",
+      "sourceBranch": "cold"
+    },
+    {
+      "id": "e-email-update",
+      "source": "email",
+      "target": "updateCrm"
+    },
+    {
+      "id": "e-nurture-update",
+      "source": "nurture",
+      "target": "updateCrm"
+    },
+    {
+      "id": "e-archive-update",
+      "source": "archive",
+      "target": "updateCrm"
+    },
+    {
+      "id": "e-update-summary",
+      "source": "updateCrm",
+      "target": "summary"
+    }
+  ]
+}

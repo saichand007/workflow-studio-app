@@ -1,0 +1,328 @@
+/* =====================================================================
+   Workflow feature: theme variables, base styles and shared animations.
+   All classes are prefixed with `ws-` so they never clash with MUI.
+   Component, node and edge styles live in the .less file of their directory.
+   ===================================================================== */
+
+@property --ws-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.ws-root {
+  /* surfaces */
+  --ws-bg: #f2f3f6;
+  --ws-canvas: #f6f7f9;
+  --ws-dot: #d3d7e0;
+  --ws-panel: #ffffff;
+  --ws-panel-2: #f7f8fa;
+  --ws-border: #e4e7ed;
+  --ws-border-strong: #cfd4dd;
+  /* text */
+  --ws-text: #111827;
+  --ws-text-2: #374151;
+  --ws-muted: #6b7280;
+  --ws-faint: #9ca3af;
+  /* states */
+  --ws-accent: #4f46e5;
+  --ws-accent-soft: rgba(79, 70, 229, 0.09);
+  --ws-primary: #4f46e5;
+  --ws-run: #6366f1;
+  --ws-run-2: #a5b4fc;
+  --ws-run-rgb: 99 102 241;
+  --ws-run-soft: rgba(99, 102, 241, 0.13);
+  --ws-ok: #16a34a;
+  --ws-ok-soft: rgba(22, 163, 74, 0.1);
+  --ws-warn: #d97706;
+  --ws-warn-rgb: 217 119 6;
+  --ws-warn-soft: rgba(217, 119, 6, 0.12);
+  --ws-err: #dc2626;
+  --ws-err-soft: rgba(220, 38, 38, 0.09);
+  --ws-skip: #a3aab8;
+  --ws-edge: #c3c8d2;
+  /* node kinds */
+  --k-trigger: #ea580c;
+  --k-trigger-bg: #fff0e6;
+  --k-tool: #0284c7;
+  --k-tool-bg: #e7f3fb;
+  --k-ai: #7c3aed;
+  --k-ai-bg: #f1eafe;
+  --k-router: #0d9488;
+  --k-router-bg: #e3f5f3;
+  --k-human: #b45309;
+  --k-human-bg: #fdf3e2;
+  --k-output: #db2777;
+  --k-output-bg: #fdecf4;
+  /* router branches */
+  --b-hot: #ef4444;
+  --b-warm: #f59e0b;
+  --b-cold: #3b82f6;
+  /* json */
+  --j-key: #6d28d9;
+  --j-str: #047857;
+  --j-num: #b45309;
+  --j-bool: #be185d;
+
+  --ws-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --ws-shadow-lg: 0 16px 40px -12px rgba(16, 24, 40, 0.22), 0 2px 6px rgba(16, 24, 40, 0.06);
+  --ws-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ws-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ws-bg);
+  color: var(--ws-text);
+  font-family: var(--ws-font);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ws-root[data-theme='dark'] {
+  --ws-bg: #0b0d12;
+  --ws-canvas: #0e1016;
+  --ws-dot: #252a36;
+  --ws-panel: #151821;
+  --ws-panel-2: #1b1f2a;
+  --ws-border: #262b38;
+  --ws-border-strong: #353b4c;
+  --ws-text: #e8eaf0;
+  --ws-text-2: #c4c9d4;
+  --ws-muted: #8e95a7;
+  --ws-faint: #646b7d;
+  --ws-accent: #8b93ff;
+  --ws-accent-soft: rgba(139, 147, 255, 0.13);
+  --ws-primary: #5b5bf0;
+  --ws-run: #818cf8;
+  --ws-run-2: #c7d2fe;
+  --ws-run-rgb: 129 140 248;
+  --ws-run-soft: rgba(129, 140, 248, 0.17);
+  --ws-ok: #22c55e;
+  --ws-ok-soft: rgba(34, 197, 94, 0.12);
+  --ws-warn: #f59e0b;
+  --ws-warn-rgb: 245 158 11;
+  --ws-warn-soft: rgba(245, 158, 11, 0.14);
+  --ws-err: #f87171;
+  --ws-err-soft: rgba(248, 113, 113, 0.12);
+  --ws-skip: #5b6274;
+  --ws-edge: #3b4253;
+  --k-trigger: #fb923c;
+  --k-trigger-bg: rgba(251, 146, 60, 0.14);
+  --k-tool: #38bdf8;
+  --k-tool-bg: rgba(56, 189, 248, 0.13);
+  --k-ai: #a78bfa;
+  --k-ai-bg: rgba(167, 139, 250, 0.15);
+  --k-router: #2dd4bf;
+  --k-router-bg: rgba(45, 212, 191, 0.13);
+  --k-human: #fbbf24;
+  --k-human-bg: rgba(251, 191, 36, 0.14);
+  --k-output: #f472b6;
+  --k-output-bg: rgba(244, 114, 182, 0.13);
+  --j-key: #c4b5fd;
+  --j-str: #6ee7b7;
+  --j-num: #fcd34d;
+  --j-bool: #f9a8d4;
+  --ws-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ws-shadow-lg: 0 18px 44px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+.ws-root *,
+.ws-root *::before,
+.ws-root *::after {
+  box-sizing: border-box;
+}
+:where(.ws-root) :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.ws-root button:focus-visible {
+  outline: 2px solid var(--ws-accent);
+  outline-offset: 2px;
+}
+.ws-root p {
+  margin: 0;
+}
+.ws-mono {
+  font-family: var(--ws-mono);
+  font-size: 0.92em;
+  letter-spacing: -0.01em;
+}
+.ws-muted {
+  color: var(--ws-muted);
+}
+.ws-root ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.ws-root ::-webkit-scrollbar-thumb {
+  background: var(--ws-border-strong);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ============================ Animations ============================ */
+
+.ws-spin {
+  animation: ws-spin 0.9s linear infinite;
+}
+.ws-shimmer-text {
+  background: linear-gradient(90deg, var(--ws-muted) 0%, var(--ws-muted) 35%, var(--ws-run) 50%, var(--ws-muted) 65%, var(--ws-muted) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ws-shimmer 1.8s linear infinite;
+}
+
+@keyframes ws-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ws-comet {
+  to {
+    --ws-angle: 360deg;
+  }
+}
+@keyframes ws-halo {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--ws-run-rgb) / 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(var(--ws-run-rgb) / 0);
+  }
+}
+@keyframes ws-bar {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes ws-shimmer {
+  from {
+    background-position: 125% 0;
+  }
+  to {
+    background-position: -125% 0;
+  }
+}
+@keyframes ws-dash {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes ws-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes ws-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+@keyframes ws-eval {
+  0%,
+  100% {
+    background: var(--ws-panel-2);
+    border-color: var(--ws-border);
+  }
+  50% {
+    background: var(--ws-run-soft);
+    border-color: rgb(var(--ws-run-rgb) / 0.5);
+  }
+}
+@keyframes ws-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes ws-rowin {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes ws-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ws-wait-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--ws-warn-rgb) / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgb(var(--ws-warn-rgb) / 0);
+  }
+}
+@keyframes ws-dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--ws-run-rgb) / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 6px rgb(var(--ws-run-rgb) / 0);
+  }
+}
+@keyframes ws-stripes {
+  to {
+    background-position: 17px 0;
+  }
+}
+@keyframes ws-menu-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+}
+@keyframes ws-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-root *,
+  .ws-root *::before {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .ws-edge__particle {
+    display: none;
+  }
+}
+

@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run-state.schema.json",
+  "title": "Run state (GET /api/runs/:runId/state)",
+  "type": "object",
+  "required": [
+    "runId",
+    "workflowId",
+    "status",
+    "startedAt",
+    "updatedAt",
+    "nodes",
+    "edges"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "pendingAction": {
+      "type": "object",
+      "required": [
+        "kind",
+        "title",
+        "description",
+        "options"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "approval",
+            "input",
+            "error"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "assignee": {
+          "type": "string"
+        },
+        "requestedAt": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "dueAt": {
+          "$ref": "common.schema.json#/$defs/isoDate"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "intent"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "intent": {
+                "enum": [
+                  "primary",
+                  "danger",
+                  "neutral"
+                ]
+              }
+            }
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "label",
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "text",
+                  "textarea",
+                  "number"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "placeholder": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "runId": {
+      "type": "string"
+    },
+    "workflowId": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "waiting",
+        "completed",
+        "failed"
+      ]
+    },
+    "startedAt": {
+      "$ref": "common.schema.json#/$defs/isoDate"
+    },
+    "updatedAt": {
+      "$ref": "common.schema.json#/$defs/isoDate"
+    },
+    "finishedAt": {
+      "$ref": "common.schema.json#/$defs/isoDate"
+    },
+    "nodes": {
+      "type": "object",
+      "description": "Keyed by node id",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "pending",
+              "running",
+              "waiting",
+              "succeeded",
+              "failed",
+              "skipped"
+            ]
+          },
+          "startedAt": {
+            "$ref": "common.schema.json#/$defs/isoDate"
+          },
+          "finishedAt": {
+            "$ref": "common.schema.json#/$defs/isoDate"
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "progress": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "input": true,
+          "output": true,
+          "error": {
+            "type": "string"
+          },
+          "selectedBranch": {
+            "type": "string"
+          },
+          "pendingAction": {
+            "$ref": "#/$defs/pendingAction",
+            "description": "Only when status is \"waiting\""
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "object",
+      "description": "Keyed by edge id",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "idle",
+              "active",
+              "traversed",
+              "skipped"
+            ]
+          },
+          "itemCount": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

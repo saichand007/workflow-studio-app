@@ -1,0 +1,65 @@
+{
+  "id": "tpl_my_webhook_logger",
+  "name": "Webhook to Warehouse",
+  "description": "My starter: accept any webhook, clean the payload and store it in the warehouse.",
+  "category": "Operations",
+  "tags": [
+    "starter",
+    "etl"
+  ],
+  "authorId": "u_me",
+  "visibility": "private",
+  "createdAt": "2026-12-01T12:00:00Z",
+  "updatedAt": "2026-12-01T12:00:00Z",
+  "uses": 4,
+  "nodes": [
+    {
+      "id": "in",
+      "type": "trigger",
+      "icon": "webhook",
+      "title": "Webhook",
+      "description": "Start when an HTTP request arrives.",
+      "subtitle": "POST /hooks/…",
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "clean",
+      "type": "tool",
+      "icon": "filter",
+      "title": "Clean Payload",
+      "description": "Drop empty fields, normalise dates.",
+      "subtitle": "Transform",
+      "position": {
+        "x": 300,
+        "y": 0
+      }
+    },
+    {
+      "id": "store",
+      "type": "tool",
+      "icon": "databaseZap",
+      "title": "Insert Row",
+      "description": "Append to events table.",
+      "subtitle": "SQL · warehouse",
+      "position": {
+        "x": 600,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-in-out-clean",
+      "source": "in",
+      "target": "clean"
+    },
+    {
+      "id": "e-clean-out-store",
+      "source": "clean",
+      "target": "store"
+    }
+  ]
+}

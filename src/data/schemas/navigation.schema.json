@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "navigation.schema.json",
+  "title": "Side menu: one item per screen",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "label",
+          "icon",
+          "screen",
+          "props"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "label": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          },
+          "icon": {
+            "enum": [
+              "accountTree",
+              "hub",
+              "designServices",
+              "schema",
+              "article"
+            ]
+          },
+          "screen": {
+            "enum": [
+              "example",
+              "studio",
+              "docs"
+            ],
+            "description": "Which page component renders it"
+          },
+          "props": {
+            "type": "object",
+            "description": "Props for that page: workflowId/positions (example), layout/starterTemplateId (studio)",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

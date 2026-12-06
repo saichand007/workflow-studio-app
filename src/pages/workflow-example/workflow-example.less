@@ -1,0 +1,345 @@
+// Workflow example screens (API-driven): header, canvas stage and run-state panel.
+
+@panel-width: 380px;
+
+.example-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-bg);
+
+  &--center {
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--app-muted);
+  }
+}
+
+/* ------------------------------ header ------------------------------ */
+.example-header {
+  flex: none;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 14px 8px 20px;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
+
+  &__title,
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  &__title h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  &__crumb {
+    color: var(--app-muted);
+    white-space: nowrap;
+  }
+  &__version,
+  &__run {
+    font-family: var(--app-mono);
+    font-size: 11px;
+    color: var(--app-muted);
+  }
+  &__version {
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--app-border);
+    background: var(--app-surface-2);
+  }
+  &__live {
+    margin: 0;
+    .MuiFormControlLabel-label {
+      font-size: 12.5px;
+      min-width: 52px;
+    }
+  }
+  .MuiToggleButton-root {
+    padding: 2px 10px;
+    font-size: 12px;
+  }
+}
+
+.example-progress {
+  flex: none;
+  height: 3px;
+}
+
+/* ------------------------------- body ------------------------------- */
+.example-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) @panel-width;
+}
+.example-stage {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+}
+
+.example-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-surface);
+  border-left: 1px solid var(--app-border);
+
+  &__tabs {
+    flex: none;
+    border-bottom: 1px solid var(--app-border);
+    .MuiTab-root {
+      min-height: 46px;
+    }
+  }
+  &__scroll {
+    flex: 1;
+    overflow: auto;
+  }
+}
+
+.example-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid var(--app-border);
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+.example-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+}
+.example-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--app-muted);
+}
+.example-endpoint {
+  font-family: var(--app-mono);
+  font-size: 12px;
+  b {
+    color: var(--app-accent);
+    margin-right: 6px;
+  }
+}
+
+.example-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--app-surface-2);
+    border: 1px solid var(--app-border);
+  }
+  span {
+    font-size: 11px;
+    color: var(--app-muted);
+  }
+  strong {
+    font-size: 13.5px;
+  }
+}
+
+.example-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  &__item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--app-text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    &:hover {
+      background: var(--app-surface-2);
+    }
+    &.is-pending,
+    &.is-skipped {
+      color: var(--app-muted);
+    }
+    &.is-waiting {
+      background: rgba(217, 119, 6, 0.08);
+    }
+  }
+  &__title {
+    flex: 1;
+    font-weight: 600;
+  }
+  &__status {
+    font-size: 12px;
+    color: var(--app-muted);
+  }
+  // reuse the canvas status dots outside .ws-root
+  .ws-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--app-border);
+  }
+  .ws-dot--node-running {
+    background: #6366f1;
+  }
+  .ws-dot--node-waiting {
+    background: #f59e0b;
+  }
+  .ws-dot--node-success {
+    background: #16a34a;
+  }
+  .ws-dot--node-failed {
+    background: #dc2626;
+  }
+  .ws-dot--node-skipped {
+    background: transparent;
+    border: 1.5px solid var(--app-muted);
+  }
+}
+
+.example-back {
+  align-self: flex-start;
+  margin-left: -6px;
+}
+.example-nodehead {
+  display: flex;
+  gap: 12px;
+  h2 {
+    margin: 0 0 2px;
+    font-size: 15px;
+  }
+  p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--app-muted);
+  }
+}
+.example-kv {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 6px 10px;
+  font-size: 12.5px;
+  > span:nth-child(odd) {
+    color: var(--app-muted);
+  }
+  > span:nth-child(even) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    word-break: break-word;
+  }
+}
+
+/* ------------------------- pending action card ------------------------- */
+.example-action {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  background: rgba(245, 158, 11, 0.07);
+
+  &--error {
+    border-color: rgba(220, 38, 38, 0.4);
+    background: rgba(220, 38, 38, 0.05);
+  }
+  &__node {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--app-accent);
+    cursor: pointer;
+  }
+  &__title {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  &__desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--app-text-2);
+  }
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 11.5px;
+    color: var(--app-muted);
+  }
+  &__buttons {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+/* the canvas' payload viewer lives in .ws-root; give it the same look here */
+.example-panel .ws-payload {
+  max-height: 420px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-2);
+  font-family: var(--app-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 1100px) {
+  .example-body {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+@media (max-width: 860px) {
+  .example-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 45%;
+  }
+  .example-panel {
+    border-left: 0;
+    border-top: 1px solid var(--app-border);
+  }
+}
+@media (max-width: 1500px) {
+  .example-header__crumb,
+  .example-header__run {
+    display: none;
+  }
+}

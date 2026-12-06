@@ -1,0 +1,51 @@
+{
+  "groups": [
+    {
+      "label": "Triggers",
+      "items": [
+        { "type": "trigger", "icon": "webhook", "title": "Webhook", "description": "Start when an HTTP request arrives.", "subtitle": "POST /hooks/…" },
+        { "type": "trigger", "icon": "timer", "title": "Schedule", "description": "Start on a cron schedule.", "subtitle": "Every day 09:00" }
+      ]
+    },
+    {
+      "label": "AI",
+      "items": [
+        { "type": "ai", "icon": "sparkles", "title": "LLM Prompt", "description": "Run a prompt against a model.", "subtitle": "claude-sonnet-4-5" },
+        { "type": "ai", "icon": "bot", "title": "AI Agent", "description": "Let an agent call tools to reach a goal.", "subtitle": "Agent · 3 tools" }
+      ]
+    },
+    {
+      "label": "Logic",
+      "items": [
+        {
+          "type": "router", "icon": "split", "title": "Router", "description": "Send data down one of several branches.",
+          "branches": [
+            { "id": "a", "label": "Branch A", "rule": "condition" },
+            { "id": "b", "label": "Else", "rule": "default" }
+          ]
+        },
+        { "type": "tool", "icon": "filter", "title": "Filter", "description": "Stop items that don’t match.", "subtitle": "Condition" }
+      ]
+    },
+    {
+      "label": "Human",
+      "items": [
+        { "type": "approval", "icon": "userCheck", "title": "Approval", "description": "Pause until someone approves or rejects.", "subtitle": "Assignee · 24h SLA" }
+      ]
+    },
+    {
+      "label": "Integrations",
+      "items": [
+        { "type": "tool", "icon": "globe", "title": "HTTP Request", "description": "Call any REST endpoint.", "subtitle": "HTTP GET" },
+        { "type": "tool", "icon": "database", "title": "Database Query", "description": "Read rows from a database.", "subtitle": "SQL" },
+        { "type": "tool", "icon": "mail", "title": "Send Email", "description": "Send a transactional email.", "subtitle": "SMTP" }
+      ]
+    },
+    {
+      "label": "Output",
+      "items": [
+        { "type": "output", "icon": "eye", "title": "Visualize", "description": "Render the result (auto-detects format).", "subtitle": "Auto › Markdown" }
+      ]
+    }
+  ]
+}

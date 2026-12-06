@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "template-options.schema.json",
+  "title": "Template categories and visibility options",
+  "type": "object",
+  "required": [
+    "categories",
+    "visibility"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "visibility": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "help",
+          "icon"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "public",
+              "team",
+              "private"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "help": {
+            "type": "string",
+            "description": "{team} is replaced with the current user’s team"
+          },
+          "icon": {
+            "enum": [
+              "public",
+              "groups",
+              "lock"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

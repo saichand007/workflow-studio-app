@@ -1,0 +1,380 @@
+/* =============================== Nodes =============================== */
+
+.ws-node {
+  position: relative;
+  width: 240px;
+  padding: 11px 12px 10px;
+  background: var(--ws-panel);
+  border: 1.5px solid var(--ws-border);
+  border-radius: 12px;
+  box-shadow: var(--ws-shadow);
+  transition: border-color 0.3s, box-shadow 0.3s, opacity 0.4s;
+}
+.ws-node:hover {
+  border-color: var(--ws-border-strong);
+}
+.ws-node.is-selected {
+  border-color: var(--ws-accent);
+  box-shadow: 0 0 0 4px var(--ws-accent-soft), var(--ws-shadow);
+}
+
+/* running: travelling "comet" around the border + soft glow + pulse */
+.ws-node--running,
+.ws-node--retrying {
+  border-color: transparent;
+  box-shadow: 0 0 0 4px var(--ws-run-soft), 0 10px 28px -8px rgb(var(--ws-run-rgb) / 0.45);
+}
+.ws-node--running::before,
+.ws-node--retrying::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  padding: 2px;
+  border-radius: 12px;
+  background: conic-gradient(
+    from var(--ws-angle),
+    rgb(var(--ws-run-rgb) / 0.25) 0deg,
+    rgb(var(--ws-run-rgb) / 0.25) 200deg,
+    var(--ws-run) 300deg,
+    var(--ws-run-2) 345deg,
+    rgb(var(--ws-run-rgb) / 0.25) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: ws-comet 1.8s linear infinite;
+  pointer-events: none;
+}
+.ws-node--retrying {
+  --ws-run: var(--ws-warn);
+  --ws-run-2: #fde68a;
+  --ws-run-rgb: var(--ws-warn-rgb);
+  --ws-run-soft: var(--ws-warn-soft);
+}
+.ws-node__halo {
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 12px;
+  pointer-events: none;
+  animation: ws-halo 1.8s ease-out infinite;
+}
+.ws-node--success {
+  border-color: color-mix(in srgb, var(--ws-ok) 75%, var(--ws-border));
+}
+.ws-node--success.is-selected {
+  border-color: var(--ws-accent);
+}
+.ws-node--failed {
+  border-color: var(--ws-err);
+  box-shadow: 0 0 0 4px var(--ws-err-soft), var(--ws-shadow);
+  animation: ws-shake 0.5s ease-in-out;
+}
+.ws-node--skipped {
+  opacity: 0.5;
+  border-style: dashed;
+  box-shadow: none;
+  background: var(--ws-panel-2);
+}
+.ws-node--skipped .ws-icon {
+  filter: grayscale(1);
+}
+
+.ws-node__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ws-node__titles {
+  flex: 1;
+  min-width: 0;
+}
+.ws-node__title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  margin-top: 1px;
+}
+.ws-node__desc {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--ws-muted);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ws-node__foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ws-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 29px;
+}
+.ws-node__meta {
+  font-family: var(--ws-mono);
+  font-size: 10.5px;
+  color: var(--ws-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ws-node__note {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 1.35;
+  animation: ws-fade-in 0.3s ease-out;
+}
+.ws-node__note--warn {
+  color: var(--ws-warn);
+  background: var(--ws-warn-soft);
+}
+.ws-node__note--action {
+  color: var(--ws-warn);
+  background: var(--ws-warn-soft);
+  font-weight: 600;
+}
+.ws-node__note--error {
+  color: var(--ws-err);
+  background: var(--ws-err-soft);
+}
+.ws-node__progress {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1.5px;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--ws-run-soft);
+}
+.ws-node__progress span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--ws-run), var(--ws-run-2), var(--ws-run));
+  background-size: 200% 100%;
+  animation: ws-bar 1.2s linear infinite;
+  transition: width 0.12s linear;
+}
+
+.ws-node__progress span.is-indeterminate {
+  width: 40%;
+  animation: ws-indeterminate 1.3s ease-in-out infinite;
+}
+@keyframes ws-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+
+/* handles */
+.ws-root .ws-handle {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ws-panel);
+  border: 1.5px solid var(--ws-border-strong);
+  transition: border-color 0.3s, background 0.3s;
+}
+.ws-node--success .ws-handle {
+  border-color: var(--ws-ok);
+}
+.ws-node--running .ws-handle,
+.ws-node--retrying .ws-handle {
+  border-color: var(--ws-run);
+  background: var(--ws-run);
+}
+.ws-root .ws-handle--branch {
+  right: -13.5px;
+}
+
+/* chips */
+.ws-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+  animation: ws-pop 0.35s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+.ws-chip--running {
+  color: var(--ws-run);
+  background: var(--ws-run-soft);
+}
+.ws-chip--retrying {
+  color: var(--ws-warn);
+  background: var(--ws-warn-soft);
+}
+.ws-chip--waiting {
+  color: var(--ws-warn);
+  background: var(--ws-warn-soft);
+}
+.ws-chip--success {
+  color: var(--ws-ok);
+  background: var(--ws-ok-soft);
+}
+.ws-chip--failed {
+  color: var(--ws-err);
+  background: var(--ws-err-soft);
+}
+.ws-chip--skipped {
+  color: var(--ws-muted);
+  background: var(--ws-panel);
+  border: 1px solid var(--ws-border);
+}
+
+/* router */
+.ws-node--router {
+  width: 252px;
+}
+.ws-branches {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ws-border);
+}
+.ws-branches__label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ws-faint);
+  margin-bottom: 6px;
+}
+.ws-branches__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ws-branch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--ws-border);
+  background: var(--ws-panel-2);
+  font-size: 12px;
+  transition: opacity 0.35s, background 0.35s, border-color 0.35s;
+}
+.ws-branch__swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2.5px;
+  flex: none;
+  display: inline-block;
+}
+.ws-branch--hot .ws-branch__swatch,
+.ws-branch__swatch.ws-branch--hot {
+  background: var(--b-hot);
+}
+.ws-branch--warm .ws-branch__swatch,
+.ws-branch__swatch.ws-branch--warm {
+  background: var(--b-warm);
+}
+.ws-branch--cold .ws-branch__swatch,
+.ws-branch__swatch.ws-branch--cold {
+  background: var(--b-cold);
+}
+.ws-branch__swatch {
+  background: var(--ws-faint);
+}
+.ws-branch__label {
+  font-weight: 600;
+}
+.ws-branch__rule {
+  margin-left: auto;
+  font-family: var(--ws-mono);
+  font-size: 10.5px;
+  color: var(--ws-muted);
+}
+.ws-branch__check {
+  color: var(--ws-ok);
+  animation: ws-pop 0.35s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+.ws-branch.is-matched {
+  border-color: var(--ws-ok);
+  background: var(--ws-ok-soft);
+}
+.ws-branch.is-dimmed {
+  opacity: 0.45;
+}
+.is-evaluating .ws-branch {
+  animation: ws-eval 1.1s ease-in-out infinite;
+}
+
+/* output / visualize */
+.ws-node--output {
+  width: 320px;
+}
+.ws-output__bar {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--ws-mono);
+  font-size: 10.5px;
+  color: var(--ws-muted);
+}
+.ws-output__body {
+  margin-top: 8px;
+  max-height: 250px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--ws-border);
+  background: var(--ws-panel-2);
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: text;
+}
+.ws-output__placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--ws-faint);
+  font-size: 11.5px;
+}
+.ws-skeleton {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--ws-border) 0%, var(--ws-panel) 50%, var(--ws-border) 100%);
+  background-size: 200% 100%;
+  animation: ws-bar 2.4s linear infinite;
+}
+
+
+/* editor: drag-to-connect handles */
+.ws-root .react-flow__handle.connectingfrom,
+.ws-root .react-flow__handle.connectingto,
+.ws-root .react-flow__nodes .connectable .ws-handle:hover {
+  border-color: var(--ws-accent);
+  background: var(--ws-accent);
+}
+.ws-root .react-flow__handle.connectable {
+  cursor: crosshair;
+}
+
+/* waiting for a person: amber ring that pulses until someone acts */
+.ws-node--waiting {
+  border-color: var(--ws-warn);
+  box-shadow: 0 0 0 3px var(--ws-warn-soft), var(--ws-shadow);
+  animation: ws-wait-pulse 1.8s ease-out infinite;
+}

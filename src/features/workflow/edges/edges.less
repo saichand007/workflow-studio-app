@@ -1,0 +1,62 @@
+/* =============================== Edges =============================== */
+
+.ws-edge-markers {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.ws-arrow--idle {
+  fill: var(--ws-edge);
+}
+.ws-arrow--active {
+  fill: var(--ws-run);
+}
+.ws-arrow--done {
+  fill: var(--ws-ok);
+}
+.ws-arrow--skipped {
+  fill: var(--ws-skip);
+  opacity: 0.6;
+}
+
+.ws-edge .ws-edge__line {
+  stroke: var(--ws-edge);
+  stroke-width: 1.6;
+  transition: stroke 0.35s, stroke-width 0.35s, opacity 0.35s;
+}
+.ws-edge--active .ws-edge__line {
+  stroke: var(--ws-run);
+  stroke-opacity: 0.3;
+  stroke-width: 2;
+}
+.ws-edge__glow {
+  stroke: var(--ws-run);
+  stroke-width: 9;
+  stroke-opacity: 0.12;
+  stroke-linecap: round;
+}
+.ws-edge__dash {
+  stroke: var(--ws-run);
+  stroke-width: 2;
+  stroke-dasharray: 5 7;
+  stroke-linecap: round;
+  animation: ws-dash 0.55s linear infinite;
+}
+.ws-edge__particle {
+  fill: var(--ws-run);
+  filter: drop-shadow(0 0 3px var(--ws-run));
+}
+.ws-edge--done .ws-edge__line {
+  stroke: var(--ws-ok);
+  stroke-width: 2;
+}
+.ws-edge--skipped .ws-edge__line {
+  stroke: var(--ws-skip);
+  stroke-dasharray: 4 5;
+  opacity: 0.55;
+}
+.ws-edge.is-selected .ws-edge__line {
+  stroke-width: 2.6;
+}
+

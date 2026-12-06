@@ -1,0 +1,158 @@
+{
+  "id": "tpl_ticket_triage",
+  "name": "Support Ticket Triage",
+  "description": "Classify incoming tickets by urgency and topic, draft a first reply and page on-call for outages.",
+  "category": "Support",
+  "tags": [
+    "helpdesk",
+    "classification",
+    "on-call"
+  ],
+  "authorId": "u_marco",
+  "visibility": "public",
+  "createdAt": "2026-10-27T12:00:00Z",
+  "updatedAt": "2026-11-30T12:00:00Z",
+  "uses": 932,
+  "nodes": [
+    {
+      "id": "in",
+      "type": "trigger",
+      "icon": "webhook",
+      "title": "New Ticket",
+      "description": "Helpdesk webhook for new tickets.",
+      "subtitle": "POST /hooks/ticket",
+      "position": {
+        "x": 0,
+        "y": 150
+      }
+    },
+    {
+      "id": "classify",
+      "type": "ai",
+      "icon": "sparkles",
+      "title": "Classify Ticket",
+      "description": "Urgency, topic and sentiment.",
+      "subtitle": "claude-haiku-4-5",
+      "position": {
+        "x": 300,
+        "y": 150
+      }
+    },
+    {
+      "id": "route",
+      "type": "router",
+      "icon": "split",
+      "title": "Route by Urgency",
+      "description": "Pick the handling path.",
+      "branches": [
+        {
+          "id": "hot",
+          "label": "Outage",
+          "rule": "urgency = P1"
+        },
+        {
+          "id": "warm",
+          "label": "Billing",
+          "rule": "topic = 'billing'"
+        },
+        {
+          "id": "cold",
+          "label": "General",
+          "rule": "default"
+        }
+      ],
+      "position": {
+        "x": 600,
+        "y": 150
+      }
+    },
+    {
+      "id": "page",
+      "type": "tool",
+      "icon": "zap",
+      "title": "Page On-call",
+      "description": "Open an incident and page the on-call engineer.",
+      "subtitle": "PagerDuty",
+      "position": {
+        "x": 900,
+        "y": 0
+      }
+    },
+    {
+      "id": "billing",
+      "type": "tool",
+      "icon": "database",
+      "title": "Fetch Invoices",
+      "description": "Look up the customer’s last invoices.",
+      "subtitle": "SQL · billing",
+      "position": {
+        "x": 900,
+        "y": 150
+      }
+    },
+    {
+      "id": "draft",
+      "type": "ai",
+      "icon": "pen",
+      "title": "Draft Reply",
+      "description": "Write a first reply from the help center.",
+      "subtitle": "claude-sonnet-4-5",
+      "position": {
+        "x": 900,
+        "y": 300
+      }
+    },
+    {
+      "id": "reply",
+      "type": "tool",
+      "icon": "mail",
+      "title": "Send Reply",
+      "description": "Post the reply on the ticket.",
+      "subtitle": "Helpdesk API",
+      "position": {
+        "x": 1200,
+        "y": 150
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-in-out-classify",
+      "source": "in",
+      "target": "classify"
+    },
+    {
+      "id": "e-classify-out-route",
+      "source": "classify",
+      "target": "route"
+    },
+    {
+      "id": "e-route-hot-page",
+      "source": "route",
+      "target": "page",
+      "sourceBranch": "hot"
+    },
+    {
+      "id": "e-route-warm-billing",
+      "source": "route",
+      "target": "billing",
+      "sourceBranch": "warm"
+    },
+    {
+      "id": "e-route-cold-draft",
+      "source": "route",
+      "target": "draft",
+      "sourceBranch": "cold"
+    },
+    {
+      "id": "e-billing-out-reply",
+      "source": "billing",
+      "target": "reply"
+    },
+    {
+      "id": "e-draft-out-reply",
+      "source": "draft",
+      "target": "reply"
+    }
+  ]
+}

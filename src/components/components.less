@@ -1,0 +1,202 @@
+// Shared components: markdown prose renderer and CodeMirror editor.
+// Colors come from the app-level CSS variables defined in app/app.less.
+
+@prose-max: 780px;
+
+.md-prose {
+  max-width: @prose-max;
+  color: var(--app-text);
+  font-size: 15px;
+  line-height: 1.7;
+  word-wrap: break-word;
+
+  > :first-child {
+    margin-top: 0;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    scroll-margin-top: 16px;
+  }
+  h1 {
+    font-size: 2em;
+    margin: 0 0 0.6em;
+  }
+  h2 {
+    font-size: 1.4em;
+    margin: 1.8em 0 0.6em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--app-border);
+  }
+  h3 {
+    font-size: 1.15em;
+    margin: 1.4em 0 0.5em;
+  }
+  p,
+  ul,
+  ol,
+  table,
+  pre,
+  blockquote {
+    margin: 0 0 1em;
+  }
+  ul,
+  ol {
+    padding-left: 1.6em;
+  }
+  li + li {
+    margin-top: 0.25em;
+  }
+  a {
+    color: var(--app-accent);
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--app-border);
+    margin: 2em 0;
+  }
+  blockquote {
+    padding: 0.6em 1em;
+    color: var(--app-text-2);
+    background: var(--app-accent-soft);
+    border-left: 3px solid var(--app-accent);
+    border-radius: 0 8px 8px 0;
+    p:last-child {
+      margin: 0;
+    }
+  }
+  code {
+    font-family: var(--app-mono);
+    font-size: 0.86em;
+    padding: 0.15em 0.4em;
+    border-radius: 5px;
+    background: var(--app-code-bg);
+  }
+  pre {
+    padding: 14px 16px;
+    overflow: auto;
+    border-radius: 10px;
+    background: var(--app-code-bg);
+    border: 1px solid var(--app-border);
+    line-height: 1.55;
+    code {
+      padding: 0;
+      background: none;
+      font-size: 0.84em;
+    }
+  }
+  table {
+    border-collapse: collapse;
+    display: block;
+    overflow: auto;
+    font-size: 0.92em;
+  }
+  th,
+  td {
+    padding: 7px 12px;
+    border: 1px solid var(--app-border);
+    text-align: left;
+  }
+  th {
+    background: var(--app-surface-2);
+    font-weight: 600;
+  }
+  tr:nth-child(2n) td {
+    background: color-mix(in srgb, var(--app-surface-2) 50%, transparent);
+  }
+  // GFM task lists
+  .contains-task-list {
+    list-style: none;
+    padding-left: 0.4em;
+  }
+  .task-list-item input {
+    margin: 0 0.5em 0 0;
+    accent-color: var(--app-accent);
+    vertical-align: -1px;
+  }
+  img {
+    max-width: 100%;
+  }
+
+  &--compact {
+    font-size: 13px;
+    line-height: 1.6;
+    h1 {
+      font-size: 1.35em;
+    }
+    h2 {
+      font-size: 1.15em;
+      margin-top: 1.2em;
+    }
+    h3 {
+      font-size: 1.05em;
+    }
+  }
+
+  // highlight.js tokens (light / dark follow the app theme variables)
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-built_in {
+    color: var(--app-code-keyword);
+  }
+  .hljs-string,
+  .hljs-attr + .hljs-string,
+  .hljs-regexp {
+    color: var(--app-code-string);
+  }
+  .hljs-number,
+  .hljs-literal {
+    color: var(--app-code-number);
+  }
+  .hljs-attr,
+  .hljs-property,
+  .hljs-title,
+  .hljs-section {
+    color: var(--app-code-attr);
+  }
+  .hljs-comment,
+  .hljs-quote {
+    color: var(--app-muted);
+    font-style: italic;
+  }
+}
+
+.md-editor {
+  height: 100%;
+  min-height: 0;
+  font-size: 13.5px;
+
+  .cm-theme,
+  .cm-theme-light,
+  .cm-editor {
+    height: 100%;
+  }
+  .cm-editor {
+    background: transparent;
+    &.cm-focused {
+      outline: none;
+    }
+  }
+  .cm-scroller {
+    font-family: var(--app-mono);
+    line-height: 1.6;
+  }
+  .cm-content {
+    padding: 14px 0;
+  }
+  .cm-line {
+    padding: 0 16px;
+  }
+  .cm-gutters {
+    background: transparent;
+    border-right: 1px solid var(--app-border);
+  }
+}

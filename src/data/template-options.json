@@ -1,0 +1,8 @@
+{
+  "categories": ["Sales", "Support", "Marketing", "Engineering", "Operations", "Finance"],
+  "visibility": [
+    { "id": "public", "label": "Everyone", "help": "Anyone in the workspace can find and use it", "icon": "public" },
+    { "id": "team", "label": "My team", "help": "Only people in {team}", "icon": "groups" },
+    { "id": "private", "label": "Only me", "help": "Keep it as a personal starting point", "icon": "lock" }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "currentUserId": "u_me",
+  "users": [
+    {
+      "id": "u_me",
+      "name": "You",
+      "team": "Growth Ops"
+    },
+    {
+      "id": "u_priya",
+      "name": "Priya Nair",
+      "team": "Growth Ops"
+    },
+    {
+      "id": "u_marco",
+      "name": "Marco Rossi",
+      "team": "Support"
+    },
+    {
+      "id": "u_lena",
+      "name": "Lena Fischer",
+      "team": "Finance"
+    },
+    {
+      "id": "u_kenji",
+      "name": "Kenji Watanabe",
+      "team": "Platform"
+    },
+    {
+      "id": "u_ava",
+      "name": "Ava Thompson",
+      "team": "Marketing"
+    }
+  ]
+}

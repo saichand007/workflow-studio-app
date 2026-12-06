@@ -1,0 +1,91 @@
+{
+  "workflowId": "wf_expense_approval",
+  "startOffsetMs": 9000,
+  "durations": {
+    "submit": 400,
+    "extract": 2600,
+    "policy": 1200,
+    "route": 500,
+    "auto": 900,
+    "manager": 700,
+    "pay": 1600,
+    "notify": 900,
+    "summary": 1400
+  },
+  "decisions": {
+    "route": "warm"
+  },
+  "approvals": {
+    "manager": {
+      "kind": "approval",
+      "title": "Approve $1,240.00 for Berlin offsite travel?",
+      "description": "3 receipts: flight $860.00, hotel $312.00, taxi $68.00. Policy check passed with 1 note: the hotel is $12 over the nightly limit.",
+      "assignee": "Priya Nair (manager)",
+      "dueAt": "2026-12-07T17:00:00Z",
+      "options": [
+        {
+          "id": "approve",
+          "label": "Approve",
+          "intent": "primary"
+        },
+        {
+          "id": "reject",
+          "label": "Reject",
+          "intent": "danger"
+        }
+      ],
+      "fields": [
+        {
+          "name": "comment",
+          "label": "Comment for the employee",
+          "type": "textarea",
+          "placeholder": "Optional"
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "submit": {
+      "reportId": "EXP-20931",
+      "employee": "Jonas Weber",
+      "receipts": 3
+    },
+    "extract": {
+      "total": 1240,
+      "currency": "USD",
+      "items": [
+        {
+          "merchant": "Lufthansa",
+          "amount": 860
+        },
+        {
+          "merchant": "Motel One Berlin",
+          "amount": 312
+        },
+        {
+          "merchant": "FreeNow",
+          "amount": 68
+        }
+      ]
+    },
+    "policy": {
+      "passed": true,
+      "notes": [
+        "Hotel is $12 over the nightly limit"
+      ]
+    },
+    "route": {
+      "total": 1240,
+      "branch": "$500 and over"
+    },
+    "pay": {
+      "payoutDate": "2026-12-15",
+      "amount": 1240
+    },
+    "notify": {
+      "channel": "chat",
+      "delivered": true
+    },
+    "summary": "**Approved:** $1,240.00 for Berlin offsite travel\n- Paid on **Dec 15** with the next payout\n- Note: hotel $12 over the nightly limit"
+  }
+}

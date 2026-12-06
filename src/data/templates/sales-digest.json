@@ -1,0 +1,83 @@
+{
+  "id": "tpl_sales_digest",
+  "name": "Daily Pipeline Digest",
+  "description": "Every morning, query yesterday’s pipeline changes, summarise them and email the sales team.",
+  "category": "Sales",
+  "tags": [
+    "schedule",
+    "email",
+    "summary"
+  ],
+  "authorId": "u_priya",
+  "visibility": "team",
+  "createdAt": "2026-11-06T12:00:00Z",
+  "updatedAt": "2026-11-24T12:00:00Z",
+  "uses": 341,
+  "nodes": [
+    {
+      "id": "cron",
+      "type": "trigger",
+      "icon": "timer",
+      "title": "Every Weekday 08:00",
+      "description": "Cron schedule in the team’s time zone.",
+      "subtitle": "0 8 * * 1-5",
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "query",
+      "type": "tool",
+      "icon": "database",
+      "title": "Pipeline Changes",
+      "description": "Deals created, moved or closed yesterday.",
+      "subtitle": "SQL · crm",
+      "position": {
+        "x": 300,
+        "y": 0
+      }
+    },
+    {
+      "id": "sum",
+      "type": "ai",
+      "icon": "sparkles",
+      "title": "Summarise",
+      "description": "Highlights, risks and wins in 5 bullets.",
+      "subtitle": "claude-sonnet-4-5",
+      "position": {
+        "x": 600,
+        "y": 0
+      }
+    },
+    {
+      "id": "mail",
+      "type": "tool",
+      "icon": "mail",
+      "title": "Email Team",
+      "description": "Send the digest to #sales.",
+      "subtitle": "SMTP",
+      "position": {
+        "x": 900,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-cron-out-query",
+      "source": "cron",
+      "target": "query"
+    },
+    {
+      "id": "e-query-out-sum",
+      "source": "query",
+      "target": "sum"
+    },
+    {
+      "id": "e-sum-out-mail",
+      "source": "sum",
+      "target": "mail"
+    }
+  ]
+}

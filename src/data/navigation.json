@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "path": "/examples/api-positions",
+      "label": "Example: API positions",
+      "hint": "Live run state, positions from the API",
+      "icon": "accountTree",
+      "screen": "example",
+      "props": {
+        "workflowId": "wf_expense_approval",
+        "positions": "api"
+      }
+    },
+    {
+      "path": "/examples/auto-layout",
+      "label": "Example: auto-layout",
+      "hint": "Live run state, positions from a layout engine",
+      "icon": "hub",
+      "screen": "example",
+      "props": {
+        "workflowId": "wf_customer_onboarding",
+        "positions": "layout"
+      }
+    },
+    {
+      "path": "/studio",
+      "label": "Workflow Studio",
+      "hint": "Build and share · ELK auto-layout",
+      "icon": "designServices",
+      "screen": "studio",
+      "props": {
+        "layout": "elk",
+        "starterTemplateId": "tpl_lead_qualifier"
+      }
+    },
+    {
+      "path": "/studio-dagre",
+      "label": "Workflow Studio (dagre)",
+      "hint": "Build and share · dagre auto-layout",
+      "icon": "schema",
+      "screen": "studio",
+      "props": {
+        "layout": "dagre",
+        "starterTemplateId": "tpl_lead_qualifier"
+      }
+    },
+    {
+      "path": "/docs",
+      "label": "Markdown Docs",
+      "hint": "Read and edit documents",
+      "icon": "article",
+      "screen": "docs",
+      "props": {}
+    }
+  ]
+}

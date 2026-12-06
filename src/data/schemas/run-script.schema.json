@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run-script.schema.json",
+  "title": "Mock run script: how the mock API plays a run of one workflow",
+  "type": "object",
+  "required": [
+    "workflowId",
+    "startOffsetMs",
+    "durations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "workflowId": {
+      "type": "string"
+    },
+    "startOffsetMs": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The first run starts this long before the page loads, so it is mid-way"
+    },
+    "durations": {
+      "type": "object",
+      "description": "ms each node runs for",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "description": "router id -> branch id",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "failures": {
+      "type": "object",
+      "description": "node id -> error raised on the first attempt",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "approvals": {
+      "type": "object",
+      "description": "node id -> action a person must take",
+      "additionalProperties": {
+        "$ref": "run-state.schema.json#/$defs/pendingAction"
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "description": "node id -> output when it succeeds",
+      "additionalProperties": true
+    }
+  }
+}

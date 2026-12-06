@@ -1,0 +1,178 @@
+{
+  "id": "wf_expense_approval",
+  "name": "Expense Report Approval",
+  "folder": "Finance",
+  "version": 7,
+  "description": "Reads receipts, checks policy, and routes large expenses to a manager before payment.",
+  "updatedAt": "2026-12-04T15:20:00Z",
+  "nodes": [
+    {
+      "id": "submit",
+      "type": "trigger",
+      "icon": "webhook",
+      "title": "Expense Submitted",
+      "description": "An employee submits a report in the expense app.",
+      "subtitle": "POST /hooks/expenses",
+      "position": {
+        "x": 0,
+        "y": 214
+      }
+    },
+    {
+      "id": "extract",
+      "type": "ai",
+      "icon": "fileText",
+      "title": "Read Receipts",
+      "description": "Extracts merchant, date and amount from each receipt.",
+      "subtitle": "claude-sonnet-4-5",
+      "position": {
+        "x": 300,
+        "y": 214
+      }
+    },
+    {
+      "id": "policy",
+      "type": "tool",
+      "icon": "shield",
+      "title": "Policy Check",
+      "description": "Checks limits, categories and duplicate receipts.",
+      "subtitle": "Rules engine",
+      "position": {
+        "x": 600,
+        "y": 214
+      }
+    },
+    {
+      "id": "route",
+      "type": "router",
+      "icon": "split",
+      "title": "Route by Amount",
+      "description": "Small amounts are approved automatically.",
+      "branches": [
+        {
+          "id": "cold",
+          "label": "Under $500",
+          "rule": "total < 500"
+        },
+        {
+          "id": "warm",
+          "label": "$500 and over",
+          "rule": "total ≥ 500"
+        }
+      ],
+      "position": {
+        "x": 900,
+        "y": 190
+      }
+    },
+    {
+      "id": "auto",
+      "type": "tool",
+      "icon": "creditCard",
+      "title": "Auto-approve",
+      "description": "Marks the report approved by policy.",
+      "subtitle": "Expense API",
+      "position": {
+        "x": 1230,
+        "y": 80
+      }
+    },
+    {
+      "id": "manager",
+      "type": "approval",
+      "icon": "userCheck",
+      "title": "Manager Approval",
+      "description": "The employee’s manager approves or rejects.",
+      "subtitle": "Assignee · 24h SLA",
+      "position": {
+        "x": 1230,
+        "y": 330
+      }
+    },
+    {
+      "id": "pay",
+      "type": "tool",
+      "icon": "creditCard",
+      "title": "Schedule Payment",
+      "description": "Adds the reimbursement to the next payout.",
+      "subtitle": "Payroll API",
+      "position": {
+        "x": 1560,
+        "y": 214
+      }
+    },
+    {
+      "id": "notify",
+      "type": "tool",
+      "icon": "message",
+      "title": "Notify Employee",
+      "description": "Sends the outcome in chat.",
+      "subtitle": "Chat message",
+      "position": {
+        "x": 1860,
+        "y": 214
+      }
+    },
+    {
+      "id": "summary",
+      "type": "output",
+      "icon": "eye",
+      "title": "Expense Summary",
+      "description": "What was approved and when it will be paid.",
+      "subtitle": "Auto › Markdown",
+      "position": {
+        "x": 2160,
+        "y": 190
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "submit",
+      "target": "extract"
+    },
+    {
+      "id": "e2",
+      "source": "extract",
+      "target": "policy"
+    },
+    {
+      "id": "e3",
+      "source": "policy",
+      "target": "route"
+    },
+    {
+      "id": "e4",
+      "source": "route",
+      "target": "auto",
+      "sourceBranch": "cold"
+    },
+    {
+      "id": "e5",
+      "source": "route",
+      "target": "manager",
+      "sourceBranch": "warm"
+    },
+    {
+      "id": "e6",
+      "source": "auto",
+      "target": "pay"
+    },
+    {
+      "id": "e7",
+      "source": "manager",
+      "target": "pay"
+    },
+    {
+      "id": "e8",
+      "source": "pay",
+      "target": "notify"
+    },
+    {
+      "id": "e9",
+      "source": "notify",
+      "target": "summary"
+    }
+  ]
+}

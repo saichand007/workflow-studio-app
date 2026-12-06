@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isoDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "icon": {
+      "enum": [
+        "webhook",
+        "globe",
+        "database",
+        "sparkles",
+        "split",
+        "pen",
+        "mail",
+        "archive",
+        "databaseZap",
+        "eye",
+        "zap",
+        "bot",
+        "filter",
+        "timer",
+        "userCheck",
+        "creditCard",
+        "shield",
+        "fileText",
+        "message",
+        "server"
+      ],
+      "description": "Icon key the UI knows (lucide-react icons)"
+    },
+    "nodeType": {
+      "enum": [
+        "trigger",
+        "tool",
+        "ai",
+        "router",
+        "approval",
+        "output"
+      ]
+    },
+    "position": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "branch": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        }
+      }
+    },
+    "nodeContent": {
+      "type": "object",
+      "description": "What a node shows. Used by workflow nodes and Nodes Library items.",
+      "required": [
+        "type",
+        "icon",
+        "title",
+        "description"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/nodeType"
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Short footer line: model, HTTP method, …"
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/branch"
+          },
+          "description": "Router only, top to bottom"
+        }
+      }
+    },
+    "node": {
+      "description": "A workflow node. `position` is optional: without it the UI runs a layout engine.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/nodeContent"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "id",
+        "source",
+        "target"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceBranch": {
+          "type": "string",
+          "description": "Router branch id the edge leaves from"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        }
+      }
+    }
+  }
+}

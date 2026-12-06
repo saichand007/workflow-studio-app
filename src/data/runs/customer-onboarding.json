@@ -1,0 +1,86 @@
+{
+  "workflowId": "wf_customer_onboarding",
+  "startOffsetMs": 2500,
+  "durations": {
+    "signup": 300,
+    "account": 1500,
+    "kyc": 2200,
+    "workspace": 4200,
+    "welcome": 3400,
+    "send": 900,
+    "risk": 500,
+    "review": 600,
+    "block": 800,
+    "crm": 1300,
+    "summary": 1500
+  },
+  "decisions": {
+    "risk": "warm"
+  },
+  "failures": {
+    "kyc": "KYC provider timed out after 30 s (HTTP 504)."
+  },
+  "approvals": {
+    "review": {
+      "kind": "approval",
+      "title": "Approve Northwind Logistics GmbH (risk score 46)?",
+      "description": "Medium risk: company registered 8 months ago; director matches the registry. No sanctions hits.",
+      "assignee": "Compliance team",
+      "options": [
+        {
+          "id": "approve",
+          "label": "Approve customer",
+          "intent": "primary"
+        },
+        {
+          "id": "reject",
+          "label": "Reject",
+          "intent": "danger"
+        }
+      ],
+      "fields": [
+        {
+          "name": "note",
+          "label": "Review note",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Why is this customer OK?"
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "signup": {
+      "company": "Northwind Logistics GmbH",
+      "plan": "Business",
+      "seats": 40
+    },
+    "account": {
+      "orgId": "org_8812",
+      "admin": "mara@northwind.example"
+    },
+    "kyc": {
+      "score": 46,
+      "sanctions": "none",
+      "registryMatch": true
+    },
+    "workspace": {
+      "tenant": "northwind",
+      "region": "eu-central"
+    },
+    "welcome": "Hi Mara, welcome to Flowline! Here are three workflows logistics teams start with…",
+    "send": {
+      "messageId": "msg_51ab",
+      "delivered": true
+    },
+    "risk": {
+      "score": 46,
+      "branch": "Medium"
+    },
+    "crm": {
+      "accountId": "acc_7781",
+      "opportunity": "Business · 40 seats"
+    },
+    "summary": "**Northwind Logistics GmbH** is onboarded\n- Workspace **northwind** ready in eu-central\n- Welcome email delivered\n- Compliance approved (risk 46)"
+  }
+}

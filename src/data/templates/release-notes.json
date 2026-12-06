@@ -1,0 +1,83 @@
+{
+  "id": "tpl_release_notes",
+  "name": "Release Notes Writer",
+  "description": "Collect merged pull requests for a release and turn them into customer-facing release notes.",
+  "category": "Engineering",
+  "tags": [
+    "github",
+    "markdown",
+    "llm"
+  ],
+  "authorId": "u_kenji",
+  "visibility": "public",
+  "createdAt": "2026-11-21T12:00:00Z",
+  "updatedAt": "2026-12-05T12:00:00Z",
+  "uses": 208,
+  "nodes": [
+    {
+      "id": "tag",
+      "type": "trigger",
+      "icon": "webhook",
+      "title": "Release Tagged",
+      "description": "A new tag is pushed.",
+      "subtitle": "GitHub webhook",
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "prs",
+      "type": "tool",
+      "icon": "globe",
+      "title": "List Merged PRs",
+      "description": "PRs merged since the previous tag.",
+      "subtitle": "HTTP GET",
+      "position": {
+        "x": 300,
+        "y": 0
+      }
+    },
+    {
+      "id": "write",
+      "type": "ai",
+      "icon": "pen",
+      "title": "Write Notes",
+      "description": "Group by feature, fix and breaking change.",
+      "subtitle": "claude-sonnet-4-5",
+      "position": {
+        "x": 600,
+        "y": 0
+      }
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "icon": "eye",
+      "title": "Preview Notes",
+      "description": "Render the markdown.",
+      "subtitle": "Auto › Markdown",
+      "position": {
+        "x": 900,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-tag-out-prs",
+      "source": "tag",
+      "target": "prs"
+    },
+    {
+      "id": "e-prs-out-write",
+      "source": "prs",
+      "target": "write"
+    },
+    {
+      "id": "e-write-out-out",
+      "source": "write",
+      "target": "out"
+    }
+  ]
+}
